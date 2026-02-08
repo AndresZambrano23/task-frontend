@@ -10,6 +10,10 @@ export class TaskServiceService {
   constructor(private readonly http: HttpClient) { }
 
   getTasks(): Observable<any> {
-    return this.http.get<any>('http://localhost:8080/api/task');
+    return this.http.get<any>('http://localhost:8080/api/task', {
+      headers: {
+
+      }
+    });
   }
 }

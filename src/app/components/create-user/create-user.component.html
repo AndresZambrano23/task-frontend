@@ -1,0 +1,76 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-row">
+    <label for="documentType">Tipo de documento</label>
+
+    <select id="documentType" formControlName="documentType">
+      <option value="CC">CC</option>
+      <option value="CE">CE</option>
+      <option value="PAS">PAS</option>
+    </select>
+
+    @if ((form.controls.documentType.touched || submitted) && form.controls.documentType.errors) {
+      <small class="error" *ngIf="form.controls.documentType.errors?.['required']">
+        El tipo de documento es obligatorio
+      </small>
+    }
+  </div>
+
+  <div class="form-row">
+    <label for="documentNumber">Número de documento</label>
+    <input
+      id="documentNumber"
+      type="text"
+      formControlName="documentNumber"
+      placeholder="Ingresa el número de documento" />
+
+    @if ((form.controls.documentNumber.touched || submitted) && form.controls.documentNumber.errors) {
+      <small class="error" *ngIf="form.controls.documentNumber.errors?.['required']">
+        El número de documento es obligatorio
+      </small>
+      <small class="error" *ngIf="form.controls.documentNumber.errors?.['blank']">
+        El número de documento no puede estar vacío
+      </small>
+    }
+  </div>
+
+  <div class="form-row">
+    <label for="fullName">Nombre completo</label>
+    <input
+      id="fullName"
+      type="text"
+      formControlName="fullName"
+      placeholder="Nombre completo" />
+  </div>
+
+  <div class="form-row">
+    <label for="email">Correo electrónico</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      placeholder="correo@dominio.com" />
+
+    @if ((form.controls.email.touched || submitted) && form.controls.email.errors) {
+      <small class="error" *ngIf="form.controls.email.errors?.['required']">
+        El correo es obligatorio
+      </small>
+      <small class="error" *ngIf="form.controls.email.errors?.['blank']">
+        El correo no puede estar vacío
+      </small>
+      <small class="error" *ngIf="form.controls.email.errors?.['email']">
+        El correo no tiene un formato válido
+      </small>
+    }
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-blue" type="submit">
+      Guardar
+    </button>
+    <button class="btn btn-ghost" type="button" (click)="form.reset()">
+      Limpiar
+    </button>
+  </div>
+
+
+</form>

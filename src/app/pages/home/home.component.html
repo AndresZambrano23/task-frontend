@@ -1,0 +1,35 @@
+<div class="split">
+  <section class="panel left">
+    <div class="buttons">
+      <button class="btn btn-blue" (click)="createUser()">Crear usuario</button>
+      <button class="btn btn-beige" (click)="getAccount()">Obtener Cuentas Usuario</button>
+    </div>
+
+
+    @if (isUser) {
+      <div class="form-user">
+        <app-create-user></app-create-user>
+      </div>
+    }
+
+    @if (isFormAccount) {
+      <div class="form-account">
+        <app-form-account></app-form-account>
+      </div>
+    }
+
+  </section>
+
+  <section class="panel right">
+    <div class="buttons">
+      <button class="btn btn-green" (click)="createAccount()">Crear cuenta</button>
+      <button class="btn btn-aquamarine" (click)="refreshUsers()">Refrescar</button>
+    </div>
+
+    @if (isAccount) {
+      <div class="form-account">
+        <app-create-account [customers]="customers"></app-create-account>
+      </div>
+    }
+  </section>
+</div>

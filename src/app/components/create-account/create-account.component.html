@@ -1,0 +1,42 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-row">
+    <label for="customer">Customer</label>
+
+    <select id="customer" formControlName="customer">
+      <option value="" disabled selected>Seleccione un cliente</option>
+      @for (customer of customers; track customer.customerId) {
+        <option [value]="customer.customerId">{{customer.fullName}}</option>
+      }
+    </select>
+
+    @if ((form.controls.customer.touched || submitted) && form.controls.customer.errors) {
+      <small class="error" *ngIf="form.controls.customer.errors?.['required']">
+        El usario es obligatorio
+      </small>
+    }
+  </div>
+
+   <div class="form-row">
+    <label for="status">Estado</label>
+
+    <select id="status" formControlName="status">
+      <option value="ACTIVE">ACTIVE</option>
+      <option value="INACTIVE">INACTIVE</option>
+    </select>
+
+    @if ((form.controls.status.touched || submitted) && form.controls.status.errors) {
+      <small class="error" *ngIf="form.controls.status.errors?.['required']">
+        El estado es obligatorio
+      </small>
+    }
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-blue" type="submit">
+      Guardar
+    </button>
+    <button class="btn btn-ghost" type="button" (click)="form.reset()">
+      Limpiar
+    </button>
+  </div>
+</form>
